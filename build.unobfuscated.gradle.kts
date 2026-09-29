@@ -1,45 +1,56 @@
 plugins {
     id("net.fabricmc.fabric-loom")
-    id("me.modmuss50.mod-publish-plugin") version "1.1.0"
+    id("me.modmuss50.mod-publish-plugin")
 }
 
 version = "${property("mod.version")}+${sc.current.version}"
 base.archivesName = property("mod.id") as String
 
 val requiredJava = when {
-    sc.current.parsed >= "26.1" -> JavaVersion.VERSION_25
+    sc.current.parsed >= "26.1"   -> JavaVersion.VERSION_25
     sc.current.parsed >= "1.20.5" -> JavaVersion.VERSION_21
-    sc.current.parsed >= "1.18" -> JavaVersion.VERSION_17
-    sc.current.parsed >= "1.17" -> JavaVersion.VERSION_16
-    else -> JavaVersion.VERSION_1_8
+    sc.current.parsed >= "1.18"   -> JavaVersion.VERSION_17
+    sc.current.parsed >= "1.17"   -> JavaVersion.VERSION_16
+    else                          -> JavaVersion.VERSION_1_8
 }
 
+// ---------------------------------------------------------------
+// Repositories
+// ---------------------------------------------------------------
 repositories {
+    /**
+     * Restricts dependency search of the given [groups] to the [maven URL][url],
+     * improving the setup speed.
+     */
     fun strictMaven(url: String, alias: String, vararg groups: String) = exclusiveContent {
         forRepository { maven(url) { name = alias } }
         filter { groups.forEach(::includeGroup) }
     }
-
-    mavenCentral()
-    strictMaven("https://www.cursemaven.com", "CurseForge", "curse.maven")
-    strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")
+    strictMaven("https://www.cursemaven.com",     "CurseForge", "curse.maven")
+    strictMaven("https://api.modrinth.com/maven", "Modrinth",   "maven.modrinth")
     strictMaven("https://maven.terraformersmc.com", "Terraformers", "com.terraformersmc")
     strictMaven("https://maven.isxander.dev/releases", "Xander Maven", "dev.isxander")
     strictMaven("https://maven.quiltmc.org/repository/release", "Quilt", "org.quiltmc.parsers")
+    mavenCentral()
 }
 
+// ---------------------------------------------------------------
+// Dependencies
+// ---------------------------------------------------------------
 dependencies {
     fun fapi(vararg modules: String) {
-        for (module in modules) {
-            implementation(fabricApi.module(module, property("deps.fabric_api") as String))
-        }
+        for (it in modules) implementation(fabricApi.module(it, property("deps.fabric_api") as String))
     }
 
     minecraft("com.mojang:minecraft:${sc.current.version}")
+
     implementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
     implementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
+    fapi("fabric-lifecycle-events-v1", "fabric-resource-loader-v0", "fabric-content-registries-v0")
+
     implementation("com.terraformersmc:modmenu:${property("deps.modmenu")}")
     implementation("maven.modrinth:yacl:${property("deps.yacl")}")
+
     implementation("org.quiltmc.parsers:gson:0.2.1")
     implementation("org.quiltmc.parsers:json:0.2.1")
     implementation("com.twelvemonkeys.common:common-lang:3.12.0")
@@ -48,18 +59,19 @@ dependencies {
     implementation("com.twelvemonkeys.imageio:imageio-core:3.12.0")
     implementation("com.twelvemonkeys.imageio:imageio-metadata:3.12.0")
     implementation("com.twelvemonkeys.imageio:imageio-webp:3.12.0")
-
-    fapi("fabric-lifecycle-events-v1", "fabric-resource-loader-v0", "fabric-content-registries-v0")
 }
 
-val accessWidener = when {
+// ---------------------------------------------------------------
+// Loom configuration
+// ---------------------------------------------------------------
+val accesswidener = when {
     sc.current.parsed >= "26.1" -> "blocktuner.unobfuscated.accesswidener"
-    else -> "blocktuner.obfuscated.accesswidener"
+    else                        -> "blocktuner.obfuscated.accesswidener"
 }
 
 loom {
     fabricModJsonPath = rootProject.file("src/main/resources/fabric.mod.json")
-    accessWidenerPath = rootProject.file("src/main/resources/$accessWidener")
+    accessWidenerPath = rootProject.file("src/main/resources/$accesswidener")
 
     decompilerOptions.named("vineflower") {
         options.put("mark-corresponding-synthetics", "1")
@@ -70,18 +82,20 @@ loom {
         vmArgs("-Dmixin.debug.export=true")
         runDir = "../../run"
     }
-
-    mixin {
-        useLegacyMixinAp = false
-    }
 }
 
+// ---------------------------------------------------------------
+// Java
+// ---------------------------------------------------------------
 java {
     withSourcesJar()
     targetCompatibility = requiredJava
     sourceCompatibility = requiredJava
 }
 
+// ---------------------------------------------------------------
+// Resource processing — injects properties into JSON resources
+// ---------------------------------------------------------------
 val fabricApiKey =
     if (sc.current.parsed <= "1.19.2") "fabric"
     else "fabric-api"
@@ -89,28 +103,21 @@ val fabricApiKey =
 tasks {
     processResources {
         val props = mapOf(
-            "id" to project.property("mod.id"),
-            "name" to project.property("mod.name"),
-            "version" to project.property("mod.version"),
-            "minecraft" to project.property("mod.mc_dep"),
-            "fabricLoader" to project.property("build.fabric_loader"),
-            "fabricAPI" to project.property("build.fabric_api"),
-            "yacl" to project.property("build.yacl"),
-            "fabricApiKey" to fabricApiKey,
-            "accesswidener" to accessWidener
+            "id"            to project.property("mod.id"),
+            "name"          to project.property("mod.name"),
+            "version"       to project.property("mod.version"),
+            "minecraft"     to project.property("mod.mc_dep"),
+            "fabricLoader"  to project.property("build.fabric_loader"),
+            "fabricAPI"     to project.property("build.fabric_api"),
+            "yacl"          to project.property("build.yacl"),
+            "fabricApiKey"  to fabricApiKey,
+            "accesswidener" to accesswidener
         )
-
         filesMatching("fabric.mod.json") { expand(props) }
 
         val mixinJava = "JAVA_${requiredJava.majorVersion}"
-        val refmapName = "blocktuner-refmap.json"
         filesMatching("*.mixins.json") {
-            expand(
-                mapOf(
-                    "java" to mixinJava,
-                    "refmap" to refmapName
-                )
-            )
+            expand(mapOf("java" to mixinJava))
         }
     }
 
@@ -118,6 +125,9 @@ tasks {
         options.encoding = "UTF-8"
     }
 
+// ---------------------------------------------------------------
+// Jar naming: <id>-v<version>-mc<mc>.jar
+// ---------------------------------------------------------------
     named<AbstractArchiveTask>("jar") {
         archiveFileName.set(
             "${project.property("mod.id")}-v${project.property("mod.version")}-mc${sc.current.version}.jar"
@@ -129,7 +139,10 @@ tasks {
             "${project.property("mod.id")}-v${project.property("mod.version")}-mc${sc.current.version}-sources.jar"
         )
     }
-
+// ---------------------------------------------------------------
+// Build helpers: copy outputs into a shared build/libs/<version>/
+// ---------------------------------------------------------------
+    //Although they are same, they have been registered separately for compatibility reasons
     register<Copy>("buildAndCollect") {
         group = "build"
         from(jar.map { it.archiveFile })
@@ -176,7 +189,7 @@ publishMods {
     modLoaders.add("fabric")
 
     dryRun = providers.environmentVariable("MODRINTH_TOKEN").getOrNull() == null
-//            || providers.environmentVariable("CURSEFORGE_TOKEN").getOrNull() == null
+        // || providers.environmentVariable("CURSEFORGE_TOKEN").getOrNull() == null
 
 // Strongly recommend that you save the token in your PC’s environment variables.
 
@@ -198,7 +211,7 @@ publishMods {
             slug = "fabric-api"
         }
     }
-     */
+    */
 }
 
 tasks.named("publishModrinth") {
@@ -209,4 +222,4 @@ tasks.named("publishModrinth") {
 tasks.named("publishCurseforge") {
     dependsOn("jar")
 }
- */
+*/
