@@ -19,7 +19,9 @@
 package com.rs256.blocktuner.mixin;
 
 import com.rs256.blocktuner.display.NoteNameHud;
-import net.minecraft.client.DeltaTracker;
+//? if <26.4 {
+/*import net.minecraft.client.DeltaTracker;
+*///?}
 //? if <26.2 {
 /*import net.minecraft.client.gui.Gui;
 *///?} else {
@@ -48,9 +50,15 @@ public class GuiMixin {
     private void renderNoteNameHud(GuiGraphics guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
         NoteNameHud.render(guiGraphics);
     }
-    *///?} else {
-    @Inject(method = "extractRenderState", at = @At("TAIL"))
+    *///?} else if <26.4 {
+    /*@Inject(method = "extractRenderState", at = @At("TAIL"))
     private void renderNoteNameHud(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+        NoteNameHud.extractRenderState(guiGraphics);
+    }
+    *///?} else {
+    // 26.4 dropped the DeltaTracker parameter from Hud#extractRenderState
+    @Inject(method = "extractRenderState", at = @At("TAIL"))
+    private void renderNoteNameHud(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
         NoteNameHud.extractRenderState(guiGraphics);
     }
     //?}
