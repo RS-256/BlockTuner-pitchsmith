@@ -113,6 +113,7 @@ tasks {
             "fabricApiKey"  to fabricApiKey,
             "accesswidener" to accesswidener
         )
+        inputs.properties(props)
         filesMatching("fabric.mod.json") { expand(props) }
 
         val mixinJava = "JAVA_${requiredJava.majorVersion}"
