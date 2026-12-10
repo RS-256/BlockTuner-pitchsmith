@@ -6,8 +6,8 @@ mod.group   = "com.rs256"
 
 # deps. is used dependency resolving,
 # build. is used build jar resource prosessing
-deps.fabric_loader  = "0.19.3"
-build.fabric_loader = ">=0.19.3"
+deps.fabric_loader  = "0.20.0"
+build.fabric_loader = ">=0.20.0"
 
 build.fabric_api    = "*"
 
