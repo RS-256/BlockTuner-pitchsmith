@@ -12,7 +12,7 @@ plugins {
     id("me.modmuss50.mod-publish-plugin") version "1.1.0" apply false
 }
 
-stonecutter active "26.3"
+stonecutter active "26.4"
 
 // ---------------------------------------------------------------
 // Stonecutter parameters - available in every versioned subproject
@@ -55,7 +55,8 @@ val releaseVersions = listOf(
     "1.21.11",
     "26.1.2",
     "26.2",
-    "26.3"
+    "26.3",
+    "26.4"
 )
 
 extra["publish.changelogReleaseVersion"] = releaseVersions.last()

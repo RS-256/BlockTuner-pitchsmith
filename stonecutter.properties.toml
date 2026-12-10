@@ -51,3 +51,12 @@ build.yacl      = ">=3.9.7"
 mod.mc_dep      = "26.3"
 mod.mc_title    = "26.3"
 mod.mc_targets  = "26.3"
+
+["26.4"]
+deps.fabric_api = "0.169.3+26.4"
+deps.yacl       = "3.9.12+26.4-fabric"
+deps.modmenu    = "22.0.0-rc.1"
+build.yacl      = ">=3.9.12"
+mod.mc_dep      = "26.4"
+mod.mc_title    = "26.4"
+mod.mc_targets  = "26.4"
