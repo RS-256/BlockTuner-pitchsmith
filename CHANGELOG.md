@@ -1,2 +1,2 @@
-# v2.1.4-pitchsmith
-nothing changed, just update to mc26.2 and mc26.3
+# v2.1.5-pitchsmith
+nothing changed, just code tweaks and update to mc26.4
