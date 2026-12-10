@@ -1,7 +1,7 @@
 # Mod metadata — shared across all versions
 mod.id      = "blocktuner"
 mod.name    = "BlockTuner pitchsmith"
-mod.version = "2.1.4-pitchsmith"
+mod.version = "2.1.5-pitchsmith"
 mod.group   = "com.rs256"
 
 # deps. is used dependency resolving,
