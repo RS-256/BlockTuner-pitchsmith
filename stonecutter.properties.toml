@@ -13,7 +13,7 @@ build.fabric_api    = "*"
 
 publish.modrinth   = "M9stSmeL"
 publish.curseforge = ""
-publish.github     = "RS-256/BlockTuner-classic"   #owner/repo
+publish.github     = "RS-256/BlockTuner-pitchsmith"   #owner/repo
 
 # Per-version properties
 ["1.21.11"]
