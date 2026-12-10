@@ -42,7 +42,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -96,7 +95,7 @@ public class TuningScreen extends Screen {
     }
 
     public static void sendTuningPacket(BlockPos pos, int note) {
-        note = Mth.clamp(note, 0, 24);
+        note = Math.clamp(note, 0, 24);
         ClientPlayNetworking.send(new ServerBoundTuningPacket(pos, note));
     }
 
