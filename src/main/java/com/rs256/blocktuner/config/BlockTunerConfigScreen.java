@@ -2,6 +2,7 @@ package com.rs256.blocktuner.config;
 
 import com.rs256.blocktuner.BlockTunerConfig;
 import dev.isxander.yacl3.api.ConfigCategory;
+import dev.isxander.yacl3.api.LabelOption;
 import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
@@ -38,12 +39,6 @@ public final class BlockTunerConfigScreen {
                         .binding(false, BlockTunerConfig::isKeyToPiano, BlockTunerConfig::setKeyToPiano)
                         .controller(TickBoxControllerBuilder::create)
                         .build())
-                    .option(Option.<Boolean>createBuilder()
-                        .name(Component.translatable("yacl.blocktuner.option.continuous_tuning"))
-                        .description(OptionDescription.of(Component.translatable("yacl.blocktuner.option.continuous_tuning.description")))
-                        .binding(false, BlockTunerConfig::isContinuousTuning, BlockTunerConfig::setContinuousTuning)
-                        .controller(TickBoxControllerBuilder::create)
-                        .build())
                     .option(Option.<Integer>createBuilder()
                         .name(Component.translatable("yacl.blocktuner.option.key_signature"))
                         .description(OptionDescription.of(Component.translatable("yacl.blocktuner.option.key_signature.description")))
@@ -60,6 +55,14 @@ public final class BlockTunerConfigScreen {
                         .name(Component.translatable("yacl.blocktuner.option.require_ctrl_to_copy_pitch"))
                         .description(OptionDescription.of(Component.translatable("yacl.blocktuner.option.require_ctrl_to_copy_pitch.description")))
                         .binding(true, BlockTunerConfig::isRequireCtrlToCopyPitch, BlockTunerConfig::setRequireCtrlToCopyPitch)
+                        .controller(TickBoxControllerBuilder::create)
+                        .build())
+                    // Blank line: the options above come from the original BlockTuner, the ones below do not
+                    .option(LabelOption.create(Component.empty()))
+                    .option(Option.<Boolean>createBuilder()
+                        .name(Component.translatable("yacl.blocktuner.option.continuous_tuning"))
+                        .description(OptionDescription.of(Component.translatable("yacl.blocktuner.option.continuous_tuning.description")))
+                        .binding(false, BlockTunerConfig::isContinuousTuning, BlockTunerConfig::setContinuousTuning)
                         .controller(TickBoxControllerBuilder::create)
                         .build())
                     .build())
