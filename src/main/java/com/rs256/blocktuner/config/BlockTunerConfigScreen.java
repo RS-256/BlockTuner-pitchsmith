@@ -6,6 +6,7 @@ import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
+import dev.isxander.yacl3.api.controller.IntegerFieldControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import net.minecraft.client.gui.screens.Screen;
@@ -63,6 +64,12 @@ public final class BlockTunerConfigScreen {
                         .description(OptionDescription.of(Component.translatable("yacl.blocktuner.option.vanilla_click_tuning.description")))
                         .binding(false, BlockTunerConfig::isVanillaClickTuning, BlockTunerConfig::setVanillaClickTuning)
                         .controller(TickBoxControllerBuilder::create)
+                        .build())
+                    .option(Option.<Integer>createBuilder()
+                        .name(Component.translatable("yacl.blocktuner.option.vanilla_clicks_per_tick"))
+                        .description(OptionDescription.of(Component.translatable("yacl.blocktuner.option.vanilla_clicks_per_tick.description")))
+                        .binding(BlockTunerConfig.MAX_VANILLA_CLICKS_PER_TICK, BlockTunerConfig::getVanillaClicksPerTick, BlockTunerConfig::setVanillaClicksPerTick)
+                        .controller(option -> IntegerFieldControllerBuilder.create(option).range(1, BlockTunerConfig.MAX_VANILLA_CLICKS_PER_TICK))
                         .build())
                     .build())
                 .build())

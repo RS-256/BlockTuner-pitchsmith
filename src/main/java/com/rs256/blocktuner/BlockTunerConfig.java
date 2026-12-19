@@ -40,6 +40,11 @@ public class BlockTunerConfig {
     private static final String REQUIRE_CTRL_TO_OPEN_GUI = "require-ctrl-to-open-gui";
     private static final String REQUIRE_CTRL_TO_COPY_PITCH = "require-ctrl-to-copy-pitch";
     private static final String VANILLA_CLICK_TUNING = "vanilla-click-tuning";
+    private static final String VANILLA_CLICKS_PER_TICK = "vanilla-clicks-per-tick";
+
+    // The farthest note is 24 clicks away
+    public static final int MAX_VANILLA_CLICKS_PER_TICK = 24;
+
     public static int keySignature = 0;
     public static boolean onBlockTunerServer = false;
     private static String midiDeviceName = "";
@@ -48,6 +53,7 @@ public class BlockTunerConfig {
     private static boolean requireCtrlToOpenGui = true;
     private static boolean requireCtrlToCopyPitch = true;
     private static boolean vanillaClickTuning = false;
+    private static int vanillaClicksPerTick = MAX_VANILLA_CLICKS_PER_TICK;
 
     public static void save() {
 
@@ -83,6 +89,12 @@ public class BlockTunerConfig {
             } catch (NumberFormatException e) {
                 keySignature = 0;
                 properties.setProperty(KEY_SIGNATURE, String.valueOf(keySignature));
+                save();
+            }
+            try {
+                setVanillaClicksPerTick(Integer.parseInt(properties.getProperty(VANILLA_CLICKS_PER_TICK, String.valueOf(MAX_VANILLA_CLICKS_PER_TICK))));
+            } catch (NumberFormatException e) {
+                setVanillaClicksPerTick(MAX_VANILLA_CLICKS_PER_TICK);
                 save();
             }
         } catch (Exception e) {
@@ -154,6 +166,15 @@ public class BlockTunerConfig {
     public static void setVanillaClickTuning(boolean vanillaClickTuning) {
         BlockTunerConfig.vanillaClickTuning = vanillaClickTuning;
         properties.setProperty(VANILLA_CLICK_TUNING, String.valueOf(vanillaClickTuning));
+    }
+
+    public static int getVanillaClicksPerTick() {
+        return vanillaClicksPerTick;
+    }
+
+    public static void setVanillaClicksPerTick(int vanillaClicksPerTick) {
+        BlockTunerConfig.vanillaClicksPerTick = Math.clamp(vanillaClicksPerTick, 1, MAX_VANILLA_CLICKS_PER_TICK);
+        properties.setProperty(VANILLA_CLICKS_PER_TICK, String.valueOf(BlockTunerConfig.vanillaClicksPerTick));
     }
 
     public static void setKeySignature(int keySignature) {
