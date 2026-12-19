@@ -35,6 +35,7 @@ public class BlockTunerConfig {
     // configurable
     private static final String PLAY_MODE = "play-mode";
     private static final String KEY_TO_PIANO = "key-to-piano";
+    private static final String CONTINUOUS_TUNING = "continuous-tuning";
     private static final String MIDI_DEVICE = "midi-device";
     private static final String KEY_SIGNATURE = "key-signature";
     private static final String REQUIRE_CTRL_TO_OPEN_GUI = "require-ctrl-to-open-gui";
@@ -52,6 +53,7 @@ public class BlockTunerConfig {
     private static String midiDeviceName = "";
     private static boolean keyToPiano = false;
     private static boolean playMode = false;
+    private static boolean continuousTuning = false;
     private static boolean requireCtrlToOpenGui = true;
     private static boolean requireCtrlToCopyPitch = true;
     private static boolean vanillaClickTuning = false;
@@ -83,6 +85,7 @@ public class BlockTunerConfig {
             properties.load(inputStream);
             playMode = Boolean.parseBoolean(properties.getProperty(PLAY_MODE));
             keyToPiano = Boolean.parseBoolean(properties.getProperty(KEY_TO_PIANO));
+            continuousTuning = Boolean.parseBoolean(properties.getProperty(CONTINUOUS_TUNING));
             midiDeviceName = properties.getProperty(MIDI_DEVICE, "");
             requireCtrlToOpenGui = Boolean.parseBoolean(properties.getProperty(REQUIRE_CTRL_TO_OPEN_GUI, "true"));
             requireCtrlToCopyPitch = Boolean.parseBoolean(properties.getProperty(REQUIRE_CTRL_TO_COPY_PITCH, "true"));
@@ -139,6 +142,19 @@ public class BlockTunerConfig {
 
     public static void toggleKeyToPiano() {
         setKeyToPiano(!keyToPiano);
+    }
+
+    public static boolean isContinuousTuning() {
+        return continuousTuning;
+    }
+
+    public static void setContinuousTuning(boolean continuousTuning) {
+        BlockTunerConfig.continuousTuning = continuousTuning;
+        properties.setProperty(CONTINUOUS_TUNING, String.valueOf(continuousTuning));
+    }
+
+    public static void toggleContinuousTuning() {
+        setContinuousTuning(!continuousTuning);
     }
 
     public static int getKeySignature() {
