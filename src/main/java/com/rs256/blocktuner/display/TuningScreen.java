@@ -21,6 +21,7 @@ package com.rs256.blocktuner.display;
 import com.rs256.blocktuner.BlockTuner;
 import com.rs256.blocktuner.BlockTunerConfig;
 import com.rs256.blocktuner.network.ServerBoundTuningPacket;
+import com.rs256.blocktuner.network.VanillaClickTuner;
 import com.rs256.blocktuner.util.MidiManager;
 import com.rs256.blocktuner.util.NoteNames;
 import net.fabricmc.api.EnvType;
@@ -103,7 +104,11 @@ public class TuningScreen extends Screen {
 
     public static void sendTuningPacket(BlockPos pos, int note) {
         note = Math.clamp(note, 0, 24);
-        ClientPlayNetworking.send(new ServerBoundTuningPacket(pos, note));
+        if (BlockTunerConfig.shouldUseVanillaClicks()) {
+            VanillaClickTuner.tune(pos, note);
+        } else {
+            ClientPlayNetworking.send(new ServerBoundTuningPacket(pos, note));
+        }
     }
 
     // Every texture of this screen lives in TEXTURE (256x256); 26.4 replaced RenderPipelines.GUI_TEXTURED with GuiPipeline.TEXTURED

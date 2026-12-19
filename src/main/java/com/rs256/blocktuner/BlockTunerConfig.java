@@ -190,6 +190,10 @@ public class BlockTunerConfig {
         properties.setProperty(FORCE_VANILLA_CLICK_TUNING, String.valueOf(forceVanillaClickTuning));
     }
 
+    public static boolean shouldUseVanillaClicks() {
+        return vanillaClickTuning && !onBlockTunerServer;
+    }
+
     public static void setKeySignature(int keySignature) {
         if (keySignature >= -7 && keySignature <= 7) {
             BlockTunerConfig.keySignature = keySignature;

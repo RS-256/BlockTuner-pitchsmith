@@ -21,12 +21,14 @@ package com.rs256.blocktuner;
 import com.rs256.blocktuner.display.TuningScreen;
 import com.rs256.blocktuner.network.ClientBoundHelloPacket;
 import com.rs256.blocktuner.network.ServerBoundHelloPacket;
+import com.rs256.blocktuner.network.VanillaClickTuner;
 import com.rs256.blocktuner.util.InputUtil;
 import com.rs256.blocktuner.util.MidiManager;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
@@ -48,7 +50,7 @@ public class BlockTunerClient implements ClientModInitializer {
         MidiManager.getMidiManager().refreshMidiDevice();
         UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
             if (world.isClientSide()
-                && BlockTunerConfig.onBlockTunerServer
+                && (BlockTunerConfig.onBlockTunerServer || BlockTunerConfig.shouldUseVanillaClicks())
                 && (!BlockTunerConfig.isRequireCtrlToOpenGui() || InputUtil.isCtrlDown())
                 && !player.isSpectator()
                 && !player.isShiftKeyDown()
@@ -67,7 +69,11 @@ public class BlockTunerClient implements ClientModInitializer {
         });
         ClientPlayNetworking.registerGlobalReceiver(ClientBoundHelloPacket.TYPE, ClientBoundHelloPacket::receive);
         ClientPlayConnectionEvents.JOIN.register((handler, sender, server) -> sender.sendPacket(new ServerBoundHelloPacket(TUNING_PROTOCOL)));
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> BlockTunerConfig.onBlockTunerServer = false);
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            BlockTunerConfig.onBlockTunerServer = false;
+            VanillaClickTuner.clear();
+        });
+        ClientTickEvents.END_CLIENT_TICK.register(VanillaClickTuner::tick);
     }
 
     private static boolean shouldDeferToWorldEdit(ItemStack stack) {
