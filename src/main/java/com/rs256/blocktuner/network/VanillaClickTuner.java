@@ -17,6 +17,7 @@
 
 package com.rs256.blocktuner.network;
 
+import com.rs256.blocktuner.BlockTunerConfig;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -40,7 +41,7 @@ import java.util.Queue;
 public final class VanillaClickTuner {
 
     private static final int NOTE_COUNT = 25;
-    // One entry per click.
+    // One entry per click. Can be spread over ticks, as Paper may drop use packets that arrive in a burst.
     private static final Queue<BlockPos> pendingClicks = new ArrayDeque<>();
 
     private VanillaClickTuner() {
@@ -67,7 +68,7 @@ public final class VanillaClickTuner {
         if (client.level == null || client.player == null || client.gameMode == null || client.player.isSecondaryUseActive()) {
             return;
         }
-        while (!pendingClicks.isEmpty()) {
+        for (int i = 0; i < BlockTunerConfig.getVanillaClicksPerTick() && !pendingClicks.isEmpty(); i++) {
             click(client, pendingClicks.remove());
         }
     }
