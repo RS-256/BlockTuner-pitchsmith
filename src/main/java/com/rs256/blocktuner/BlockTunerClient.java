@@ -52,7 +52,7 @@ public class BlockTunerClient implements ClientModInitializer {
         UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
             if (world.isClientSide()
                 && (BlockTunerConfig.onBlockTunerServer || BlockTunerConfig.shouldUseVanillaClicks())
-                && (!BlockTunerConfig.isRequireCtrlToOpenGui() || InputUtil.isCtrlDown())
+                && (BlockTunerConfig.isContinuousTuning() || !BlockTunerConfig.isRequireCtrlToOpenGui() || InputUtil.isCtrlDown())
                 && !player.isSpectator()
                 && !player.isShiftKeyDown()
                 && world.getBlockState(hitResult.getBlockPos()).getBlock() == Blocks.NOTE_BLOCK
