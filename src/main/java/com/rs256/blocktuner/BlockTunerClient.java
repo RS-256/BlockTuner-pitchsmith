@@ -58,6 +58,9 @@ public class BlockTunerClient implements ClientModInitializer {
                 && world.getBlockState(hitResult.getBlockPos()).getBlock() == Blocks.NOTE_BLOCK
                 && !shouldDeferToWorldEdit(player.getItemInHand(hand))
                 && player.getMainHandItem().getItem() != Items.BLAZE_ROD) {
+                if (ContinuousTuner.shouldIgnoreHeldClick()) {
+                    return InteractionResult.FAIL;
+                }
                 Minecraft client = Minecraft.getInstance();
                 //? if <26.2 {
                 /*client.execute(() -> client.setScreen(new TuningScreen(Component.empty(), hitResult.getBlockPos())));

@@ -35,6 +35,7 @@ import java.util.Queue;
 public final class ContinuousTuner {
 
     private static final Queue<BlockPos> placedBlocks = new ArrayDeque<>();
+    private static boolean useKeyHeldSincePlacement = false;
 
     private ContinuousTuner() {
     }
@@ -53,7 +54,21 @@ public final class ContinuousTuner {
         placedBlocks.add(pos.immutable());
     }
 
+    public static void markPlacement() {
+        useKeyHeldSincePlacement = true;
+    }
+
+    /**
+     * Holding the use key repeats the click, which would open the GUI of the note block that was just placed.
+     */
+    public static boolean shouldIgnoreHeldClick() {
+        return BlockTunerConfig.isContinuousTuning() && useKeyHeldSincePlacement;
+    }
+
     public static void tick(Minecraft client) {
+        if (!client.options.keyUse.isDown()) {
+            useKeyHeldSincePlacement = false;
+        }
         if (client.level == null) {
             return;
         }
@@ -67,5 +82,6 @@ public final class ContinuousTuner {
 
     public static void clear() {
         placedBlocks.clear();
+        useKeyHeldSincePlacement = false;
     }
 }

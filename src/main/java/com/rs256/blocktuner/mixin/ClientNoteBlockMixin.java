@@ -66,7 +66,11 @@ public class ClientNoteBlockMixin extends Block {
     public void setPlacedBy(Level level, BlockPos blockPos, BlockState blockState, @Nullable LivingEntity livingEntity, ItemStack itemStack) {
         Minecraft client = Minecraft.getInstance();
         boolean openGuiModifierSatisfied = !BlockTunerConfig.isRequireCtrlToOpenGui() || InputUtil.isCtrlDown();
-        if (livingEntity != null && livingEntity.equals(client.player) && TuningScreen.shouldOpenGui(itemStack)) {
+        boolean placedByPlayer = livingEntity != null && livingEntity.equals(client.player);
+        if (placedByPlayer && level.isClientSide()) {
+            ContinuousTuner.markPlacement();
+        }
+        if (placedByPlayer && TuningScreen.shouldOpenGui(itemStack)) {
             if (ContinuousTuner.canTune()) {
                 // In singleplayer the integrated server calls this too
                 if (level.isClientSide()) {
