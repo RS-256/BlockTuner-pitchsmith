@@ -16,6 +16,8 @@
   "yacl.blocktuner.option.play_mode.description": "BlockTuner の演奏モード状態を切り替えます。",
   "yacl.blocktuner.option.key_to_piano": "キーボードをピアノ入力にする",
   "yacl.blocktuner.option.key_to_piano.description": "通常のキーボード入力を音楽キーボードとして扱います。",
+  "yacl.blocktuner.option.continuous_tuning": "連続調律モード",
+  "yacl.blocktuner.option.continuous_tuning.description": "設置した音ブロックを、チューニング GUI で最後に選んだ音階へ自動で調律します。設置時に GUI は開きません。音ブロックを右クリックすると GUI が開き、音階を選び直せます。",
   "yacl.blocktuner.option.key_signature": "調号",
   "yacl.blocktuner.option.key_signature.description": "-7 から 7 までの調号値を変更します。",
   "yacl.blocktuner.option.require_ctrl_to_open_gui": "GUIを開くのにCtrlを要求する",
