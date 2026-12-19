@@ -23,5 +23,10 @@
   "yacl.blocktuner.option.require_ctrl_to_copy_pitch": "音階コピーにCtrlを要求する",
   "yacl.blocktuner.option.require_ctrl_to_copy_pitch.description": "オンの場合、ピックブロックで音ブロックの音階をコピーするのは Ctrl を押しているときだけです。",
 
+  "yacl.blocktuner.group.vanilla_compat": "バニラ互換",
+  "yacl.blocktuner.group.vanilla_compat.description": "BlockTuner が無いサーバー向けに、通常の右クリックで音ブロックを調律します。元の BlockTuner には無い機能です。",
+  "yacl.blocktuner.option.vanilla_click_tuning": "バニラクリック調律",
+  "yacl.blocktuner.option.vanilla_click_tuning.description": "BlockTuner が無いサーバーで、指定した音階になるまで通常の右クリックを送信して調律します。終わるまで音ブロックに手が届く範囲にいる必要があります。",
+
   "midi_device.empty": "(無し)"
 }

@@ -23,5 +23,10 @@
   "yacl.blocktuner.option.require_ctrl_to_copy_pitch": "Require Ctrl to copy pitch",
   "yacl.blocktuner.option.require_ctrl_to_copy_pitch.description": "When enabled, pick block only copies the note block pitch while Ctrl is held.",
 
+  "yacl.blocktuner.group.vanilla_compat": "Vanilla Compatibility",
+  "yacl.blocktuner.group.vanilla_compat.description": "Tunes note blocks with ordinary right clicks, for servers without BlockTuner. These features are not part of the original BlockTuner.",
+  "yacl.blocktuner.option.vanilla_click_tuning": "Vanilla click tuning",
+  "yacl.blocktuner.option.vanilla_click_tuning.description": "On servers without BlockTuner, tunes by sending ordinary right clicks until the note block reaches the selected note. You have to stay within reach until it finishes.",
+
   "midi_device.empty": "(None)"
 }

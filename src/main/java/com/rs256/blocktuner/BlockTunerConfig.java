@@ -39,6 +39,7 @@ public class BlockTunerConfig {
     private static final String KEY_SIGNATURE = "key-signature";
     private static final String REQUIRE_CTRL_TO_OPEN_GUI = "require-ctrl-to-open-gui";
     private static final String REQUIRE_CTRL_TO_COPY_PITCH = "require-ctrl-to-copy-pitch";
+    private static final String VANILLA_CLICK_TUNING = "vanilla-click-tuning";
     public static int keySignature = 0;
     public static boolean onBlockTunerServer = false;
     private static String midiDeviceName = "";
@@ -46,6 +47,7 @@ public class BlockTunerConfig {
     private static boolean playMode = false;
     private static boolean requireCtrlToOpenGui = true;
     private static boolean requireCtrlToCopyPitch = true;
+    private static boolean vanillaClickTuning = false;
 
     public static void save() {
 
@@ -75,6 +77,7 @@ public class BlockTunerConfig {
             midiDeviceName = properties.getProperty(MIDI_DEVICE, "");
             requireCtrlToOpenGui = Boolean.parseBoolean(properties.getProperty(REQUIRE_CTRL_TO_OPEN_GUI, "true"));
             requireCtrlToCopyPitch = Boolean.parseBoolean(properties.getProperty(REQUIRE_CTRL_TO_COPY_PITCH, "true"));
+            vanillaClickTuning = Boolean.parseBoolean(properties.getProperty(VANILLA_CLICK_TUNING));
             try {
                 keySignature = Integer.parseInt(properties.getProperty(KEY_SIGNATURE, "0"));
             } catch (NumberFormatException e) {
@@ -142,6 +145,15 @@ public class BlockTunerConfig {
     public static void setRequireCtrlToCopyPitch(boolean requireCtrlToCopyPitch) {
         BlockTunerConfig.requireCtrlToCopyPitch = requireCtrlToCopyPitch;
         properties.setProperty(REQUIRE_CTRL_TO_COPY_PITCH, String.valueOf(requireCtrlToCopyPitch));
+    }
+
+    public static boolean isVanillaClickTuning() {
+        return vanillaClickTuning;
+    }
+
+    public static void setVanillaClickTuning(boolean vanillaClickTuning) {
+        BlockTunerConfig.vanillaClickTuning = vanillaClickTuning;
+        properties.setProperty(VANILLA_CLICK_TUNING, String.valueOf(vanillaClickTuning));
     }
 
     public static void setKeySignature(int keySignature) {
