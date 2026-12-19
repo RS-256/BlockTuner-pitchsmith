@@ -34,6 +34,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?}
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Renderable;
+import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
@@ -77,6 +78,13 @@ public class TuningScreen extends Screen {
     protected static final Component EMPTY_MIDI_DEVICE = Component.translatable("midi_device.empty");
     protected static final Component MIDI_DEVICE_REFRESH_TOOLTIP = Component.translatable("settings.blocktuner.refresh");
     static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("blocktuner", "textures/gui/container/tune.png");
+    // Buttons that are not part of the original BlockTuner have one 16x16 image per state instead of a region of TEXTURE
+    static final WidgetSprites CONTINUOUS_TUNING_SPRITES = new WidgetSprites(
+        BlockTuner.id("tuning/continuous_tuning_on"),
+        BlockTuner.id("tuning/continuous_tuning_off"),
+        BlockTuner.id("tuning/continuous_tuning_on_hovered"),
+        BlockTuner.id("tuning/continuous_tuning_off_hovered")
+    );
     private final BlockPos pos;
     private final PianoKeyWidget[] pianoKeys = new PianoKeyWidget[25];
     private final MidiManager midiManager;
@@ -112,7 +120,7 @@ public class TuningScreen extends Screen {
         }
     }
 
-    // Every texture of this screen lives in TEXTURE (256x256); 26.4 replaced RenderPipelines.GUI_TEXTURED with GuiPipeline.TEXTURED
+    // The original textures of this screen live in TEXTURE (256x256); 26.4 replaced RenderPipelines.GUI_TEXTURED with GuiPipeline.TEXTURED
     //? if <26.1 {
     /*static void blitTexture(GuiGraphics graphics, int x, int y, float u, float v, int width, int height) {
     *///?} else {
@@ -122,6 +130,18 @@ public class TuningScreen extends Screen {
         /*graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, u, v, width, height, 256, 256);
         *///?} else {
         graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, u, v, width, height, 256, 256);
+        //?}
+    }
+
+    //? if <26.1 {
+    /*static void blitSprite(GuiGraphics graphics, Identifier sprite, int x, int y) {
+    *///?} else {
+    static void blitSprite(GuiGraphicsExtractor graphics, Identifier sprite, int x, int y) {
+    //?}
+        //? if <26.4 {
+        /*graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, 16, 16);
+        *///?} else {
+        graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, 16, 16);
         //?}
     }
 
@@ -666,15 +686,7 @@ public class TuningScreen extends Screen {
         *///?} else {
         protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         //?}
-            int status = 0;
-            if (BlockTunerConfig.isContinuousTuning()) {
-                status = 2;
-            }
-            if (this.isHovered()) {
-                status += 1;
-            }
-            // TODO: placeholder icon, the texture had this one unused
-            blitTexture(graphics, this.getX(), this.getY(), 192 + 16 * status, 192, 16, 16);
+            blitSprite(graphics, CONTINUOUS_TUNING_SPRITES.get(BlockTunerConfig.isContinuousTuning(), this.isHovered()), this.getX(), this.getY());
             if (this.isHovered()) {
                 graphics.setTooltipForNextFrame(TuningScreen.this.font, CONTINUOUS_TUNING_TOGGLE_TOOLTIP, TuningScreen.this.x - 8, TuningScreen.this.y - 2);
             }
