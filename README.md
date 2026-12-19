@@ -39,6 +39,20 @@ Right click note blocks with blaze rods to play with right clicks without tuning
 > - If you are using BlockTuner 1.0.0 (Minecraft 1.18.2) or lower, you don't need to hold `Ctrl` to open up the tuning UI. Instead, use `/blocktuner` to toggle this.
 > - If you have Tweakeroo installed and have no access to the `Ctrl` key, please go to Tweakaroo configs, find `flexibleBlockPlacementOffset` under `Hot Keys` and set it to something else. e.g. `Right Alt`. Sorry for the inconvenience.
 
+### Continuous tuning
+
+Turn this on with the toggle button in the tuning UI, in the config screen, or with `continuous-tuning` in `config/blocktuner.properties`.
+
+While it is on:
+
+- Note blocks you place are tuned to the last note you selected in the tuning UI, without opening it.
+- `Right click` on a note block opens the tuning UI, no `Ctrl` needed. The note you select there is used from then on. Closing the UI with `Esc` without selecting a note keeps the previous one.
+- Note blocks picked up with their pitch (`Ctrl` + `Middle click`) keep that pitch when placed.
+
+Until you select a note for the first time, placing note blocks works as usual.
+
+On servers without BlockTuner, this needs `vanilla-click-tuning` (see below). No clicks are sent while you are sneaking, so stop sneaking within reach of the note blocks you placed.
+
 ### Servers without BlockTuner
 
 Tuning this way is off by default. Change these options in the config screen or in `config/blocktuner.properties`.
@@ -51,6 +65,7 @@ Tuning this way is off by default. Change these options in the config screen or 
 
 Top-right corner (from left to right)
 
+* Continuous tuning - toggle whether placed note blocks are tuned to the last selected note automatically. See [Continuous tuning](#continuous-tuning).
 * ![](https://xwj.cool/img/blocktuner/btWidget1.png) Play mode - toggle whether the GUI will turn off immediately upon clicking a note on the piano keyboard.
 * ![](https://xwj.cool/img/blocktuner/btWidget2.png) Typing keyboard to piano keyboard - toggle whether you want to play the piano keyboard using your computer keyboard.
 * ![](https://xwj.cool/img/blocktuner/btWidget3.png) MIDI Device - Click to cycle through available MIDI input devices. The icon shows red if the device is currently unavailable. This usually means it is being used by another program.
