@@ -20,6 +20,7 @@ package com.rs256.blocktuner.mixin;
 
 import com.rs256.blocktuner.BlockTunerConfig;
 import com.rs256.blocktuner.display.TuningScreen;
+import com.rs256.blocktuner.network.ContinuousTuner;
 import com.rs256.blocktuner.util.InputUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -65,12 +66,19 @@ public class ClientNoteBlockMixin extends Block {
     public void setPlacedBy(Level level, BlockPos blockPos, BlockState blockState, @Nullable LivingEntity livingEntity, ItemStack itemStack) {
         Minecraft client = Minecraft.getInstance();
         boolean openGuiModifierSatisfied = !BlockTunerConfig.isRequireCtrlToOpenGui() || InputUtil.isCtrlDown();
-        if (livingEntity != null && livingEntity.equals(client.player) && openGuiModifierSatisfied && TuningScreen.shouldOpenGui(itemStack)) {
-            //? if <26.2 {
-            /*client.execute(() -> client.setScreen(new TuningScreen(Component.empty(), blockPos)));
-            *///?} else {
-            client.execute(() -> client.gui.setScreen(new TuningScreen(Component.empty(), blockPos)));
-            //?}
+        if (livingEntity != null && livingEntity.equals(client.player) && TuningScreen.shouldOpenGui(itemStack)) {
+            if (ContinuousTuner.canTune()) {
+                // In singleplayer the integrated server calls this too
+                if (level.isClientSide()) {
+                    ContinuousTuner.onPlaced(blockPos);
+                }
+            } else if (openGuiModifierSatisfied) {
+                //? if <26.2 {
+                /*client.execute(() -> client.setScreen(new TuningScreen(Component.empty(), blockPos)));
+                *///?} else {
+                client.execute(() -> client.gui.setScreen(new TuningScreen(Component.empty(), blockPos)));
+                //?}
+            }
         }
         super.setPlacedBy(level, blockPos, blockState, livingEntity, itemStack);
     }

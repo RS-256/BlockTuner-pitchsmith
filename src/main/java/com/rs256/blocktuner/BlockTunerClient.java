@@ -20,6 +20,7 @@ package com.rs256.blocktuner;
 
 import com.rs256.blocktuner.display.TuningScreen;
 import com.rs256.blocktuner.network.ClientBoundHelloPacket;
+import com.rs256.blocktuner.network.ContinuousTuner;
 import com.rs256.blocktuner.network.ServerBoundHelloPacket;
 import com.rs256.blocktuner.network.VanillaClickTuner;
 import com.rs256.blocktuner.util.InputUtil;
@@ -71,8 +72,11 @@ public class BlockTunerClient implements ClientModInitializer {
         ClientPlayConnectionEvents.JOIN.register((handler, sender, server) -> sender.sendPacket(new ServerBoundHelloPacket(TUNING_PROTOCOL)));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             BlockTunerConfig.onBlockTunerServer = false;
+            ContinuousTuner.clear();
             VanillaClickTuner.clear();
         });
+        // Before VanillaClickTuner, which sends the clicks this one queues
+        ClientTickEvents.END_CLIENT_TICK.register(ContinuousTuner::tick);
         ClientTickEvents.END_CLIENT_TICK.register(VanillaClickTuner::tick);
     }
 
