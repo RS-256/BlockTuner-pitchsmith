@@ -73,6 +73,7 @@ public class TuningScreen extends Screen {
 
     protected static final Component PLAY_MODE_TOGGLE_TOOLTIP = Component.translatable("settings.blocktuner.play_mode");
     protected static final Component KEY_TO_PIANO_TOGGLE_TOOLTIP = Component.translatable("settings.blocktuner.key_to_piano");
+    protected static final Component CONTINUOUS_TUNING_TOGGLE_TOOLTIP = Component.translatable("settings.blocktuner.continuous_tuning");
     protected static final Component EMPTY_MIDI_DEVICE = Component.translatable("midi_device.empty");
     protected static final Component MIDI_DEVICE_REFRESH_TOOLTIP = Component.translatable("settings.blocktuner.refresh");
     static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("blocktuner", "textures/gui/container/tune.png");
@@ -225,6 +226,7 @@ public class TuningScreen extends Screen {
         this.addRenderableWidget(new BlackKeyWidget(this.x + 200, this.y + 40, 21));
         this.addRenderableWidget(new BlackKeyWidget(this.x + 232, this.y + 40, 24));
 
+        this.addRenderableWidget(new ContinuousTuningToggle(this.x + 168, this.y + 8));
         this.addRenderableWidget(new PlayModeToggle(this.x + 184, this.y + 8));
         this.addRenderableWidget(new KeyToPianoToggle(this.x + 200, this.y + 8));
         this.addRenderableWidget(new MidiSwitch(this.x + 216, this.y + 8));
@@ -634,6 +636,45 @@ public class TuningScreen extends Screen {
         @Override
         public void onClick(MouseButtonEvent mouseButtonEvent, boolean bl) {
             BlockTunerConfig.toggleKeyToPiano();
+            configChanged = true;
+        }
+
+        @Override
+        protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
+        }
+    }
+
+    class ContinuousTuningToggle extends AbstractWidget {
+
+        public ContinuousTuningToggle(int x, int y) {
+            super(x, y, 16, 16, Component.empty());
+        }
+
+        @Override
+        //? if <26.1 {
+        /*public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+        *///?} else if <26.4 {
+        /*protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+        *///?} else {
+        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        //?}
+            int status = 0;
+            if (BlockTunerConfig.isContinuousTuning()) {
+                status = 2;
+            }
+            if (this.isHovered()) {
+                status += 1;
+            }
+            // TODO: placeholder icon, the texture had this one unused
+            blitTexture(graphics, this.getX(), this.getY(), 192 + 16 * status, 192, 16, 16);
+            if (this.isHovered()) {
+                graphics.setTooltipForNextFrame(TuningScreen.this.font, CONTINUOUS_TUNING_TOGGLE_TOOLTIP, TuningScreen.this.x - 8, TuningScreen.this.y - 2);
+            }
+        }
+
+        @Override
+        public void onClick(MouseButtonEvent mouseButtonEvent, boolean bl) {
+            BlockTunerConfig.toggleContinuousTuning();
             configChanged = true;
         }
 

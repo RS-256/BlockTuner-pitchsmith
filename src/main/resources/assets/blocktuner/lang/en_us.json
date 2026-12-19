@@ -5,6 +5,7 @@
 
   "settings.blocktuner.play_mode": "Play mode",
   "settings.blocktuner.key_to_piano": "Typing keyboard as musical keyboard",
+  "settings.blocktuner.continuous_tuning": "Continuous tuning",
   "settings.blocktuner.midi_device": "MIDI device: %s",
   "settings.blocktuner.refresh": "Refresh MIDI device list",
 
