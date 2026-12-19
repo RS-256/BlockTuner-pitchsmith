@@ -191,7 +191,7 @@ public class BlockTunerConfig {
     }
 
     public static boolean shouldUseVanillaClicks() {
-        return vanillaClickTuning && !onBlockTunerServer;
+        return forceVanillaClickTuning || (vanillaClickTuning && !onBlockTunerServer);
     }
 
     public static void setKeySignature(int keySignature) {
