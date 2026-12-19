@@ -47,7 +47,8 @@ public class BlockTunerClient implements ClientModInitializer {
         BlockTunerConfig.load();
         MidiManager.getMidiManager().refreshMidiDevice();
         UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
-            if (BlockTunerConfig.onBlockTunerServer
+            if (world.isClientSide()
+                && BlockTunerConfig.onBlockTunerServer
                 && (!BlockTunerConfig.isRequireCtrlToOpenGui() || InputUtil.isCtrlDown())
                 && !player.isSpectator()
                 && !player.isShiftKeyDown()
