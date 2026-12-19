@@ -41,6 +41,8 @@ public class BlockTunerConfig {
     private static final String REQUIRE_CTRL_TO_COPY_PITCH = "require-ctrl-to-copy-pitch";
     private static final String VANILLA_CLICK_TUNING = "vanilla-click-tuning";
     private static final String VANILLA_CLICKS_PER_TICK = "vanilla-clicks-per-tick";
+    // deprecated
+    private static final String FORCE_VANILLA_CLICK_TUNING = "force-vanilla-click-tuning";
 
     // The farthest note is 24 clicks away
     public static final int MAX_VANILLA_CLICKS_PER_TICK = 24;
@@ -54,6 +56,7 @@ public class BlockTunerConfig {
     private static boolean requireCtrlToCopyPitch = true;
     private static boolean vanillaClickTuning = false;
     private static int vanillaClicksPerTick = MAX_VANILLA_CLICKS_PER_TICK;
+    private static boolean forceVanillaClickTuning = false;
 
     public static void save() {
 
@@ -84,6 +87,7 @@ public class BlockTunerConfig {
             requireCtrlToOpenGui = Boolean.parseBoolean(properties.getProperty(REQUIRE_CTRL_TO_OPEN_GUI, "true"));
             requireCtrlToCopyPitch = Boolean.parseBoolean(properties.getProperty(REQUIRE_CTRL_TO_COPY_PITCH, "true"));
             vanillaClickTuning = Boolean.parseBoolean(properties.getProperty(VANILLA_CLICK_TUNING));
+            forceVanillaClickTuning = Boolean.parseBoolean(properties.getProperty(FORCE_VANILLA_CLICK_TUNING));
             try {
                 keySignature = Integer.parseInt(properties.getProperty(KEY_SIGNATURE, "0"));
             } catch (NumberFormatException e) {
@@ -175,6 +179,15 @@ public class BlockTunerConfig {
     public static void setVanillaClicksPerTick(int vanillaClicksPerTick) {
         BlockTunerConfig.vanillaClicksPerTick = Math.clamp(vanillaClicksPerTick, 1, MAX_VANILLA_CLICKS_PER_TICK);
         properties.setProperty(VANILLA_CLICKS_PER_TICK, String.valueOf(BlockTunerConfig.vanillaClicksPerTick));
+    }
+
+    public static boolean isForceVanillaClickTuning() {
+        return forceVanillaClickTuning;
+    }
+
+    public static void setForceVanillaClickTuning(boolean forceVanillaClickTuning) {
+        BlockTunerConfig.forceVanillaClickTuning = forceVanillaClickTuning;
+        properties.setProperty(FORCE_VANILLA_CLICK_TUNING, String.valueOf(forceVanillaClickTuning));
     }
 
     public static void setKeySignature(int keySignature) {

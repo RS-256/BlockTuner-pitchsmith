@@ -29,6 +29,9 @@
   "yacl.blocktuner.option.vanilla_click_tuning.description": "BlockTuner が無いサーバーで、指定した音階になるまで通常の右クリックを送信して調律します。終わるまで音ブロックに手が届く範囲にいる必要があります。",
   "yacl.blocktuner.option.vanilla_clicks_per_tick": "1ティックの最大バニラクリック回数",
   "yacl.blocktuner.option.vanilla_clicks_per_tick.description": "バニラクリック調律で1ティックに送信する右クリックの最大回数を 1 から 24 で指定します。デフォルトの 24 はバニラサーバー向けで、どの音階にも1ティックで届きます。Paper 系のサーバーでは 1 にしてください。一度に送ったクリックが捨てられ、違う音階で止まることがあるためです。",
+  "yacl.blocktuner.option.force_vanilla_click_tuning": "バニラクリック調律を強制する",
+  "yacl.blocktuner.option.force_vanilla_click_tuning.deprecated": "非推奨: 通常の使用はおすすめしません。",
+  "yacl.blocktuner.option.force_vanilla_click_tuning.description": "BlockTuner があるサーバーでも、常に通常の右クリックで調律します。途中の音もすべて鳴ります。「バニラクリック調律」の設定に関係なく有効です。",
 
   "midi_device.empty": "(無し)"
 }

@@ -29,6 +29,9 @@
   "yacl.blocktuner.option.vanilla_click_tuning.description": "On servers without BlockTuner, tunes by sending ordinary right clicks until the note block reaches the selected note. You have to stay within reach until it finishes.",
   "yacl.blocktuner.option.vanilla_clicks_per_tick": "Max vanilla clicks per tick",
   "yacl.blocktuner.option.vanilla_clicks_per_tick.description": "How many right clicks vanilla click tuning may send per tick, from 1 to 24. The default of 24 reaches any note in a single tick and suits vanilla servers. On Paper-based servers, set this to 1: they may drop clicks sent in a burst, leaving the wrong note.",
+  "yacl.blocktuner.option.force_vanilla_click_tuning": "Force vanilla click tuning",
+  "yacl.blocktuner.option.force_vanilla_click_tuning.deprecated": "Deprecated: not recommended for normal use.",
+  "yacl.blocktuner.option.force_vanilla_click_tuning.description": "Always tunes with ordinary right clicks, even on servers with BlockTuner. This plays every note on the way. Works regardless of \"Vanilla click tuning\".",
 
   "midi_device.empty": "(None)"
 }
