@@ -36,6 +36,7 @@ public class BlockTunerConfig {
     private static final String PLAY_MODE = "play-mode";
     private static final String KEY_TO_PIANO = "key-to-piano";
     private static final String CONTINUOUS_TUNING = "continuous-tuning";
+    private static final String LAST_TUNED_NOTE = "last-tuned-note";
     private static final String MIDI_DEVICE = "midi-device";
     private static final String KEY_SIGNATURE = "key-signature";
     private static final String REQUIRE_CTRL_TO_OPEN_GUI = "require-ctrl-to-open-gui";
@@ -48,12 +49,16 @@ public class BlockTunerConfig {
     // The farthest note is 24 clicks away
     public static final int MAX_VANILLA_CLICKS_PER_TICK = 24;
 
+    // No note has been selected in the tuning GUI yet
+    public static final int NO_NOTE = -1;
+
     public static int keySignature = 0;
     public static boolean onBlockTunerServer = false;
     private static String midiDeviceName = "";
     private static boolean keyToPiano = false;
     private static boolean playMode = false;
     private static boolean continuousTuning = false;
+    private static int lastTunedNote = NO_NOTE;
     private static boolean requireCtrlToOpenGui = true;
     private static boolean requireCtrlToCopyPitch = true;
     private static boolean vanillaClickTuning = false;
@@ -96,6 +101,12 @@ public class BlockTunerConfig {
             } catch (NumberFormatException e) {
                 keySignature = 0;
                 properties.setProperty(KEY_SIGNATURE, String.valueOf(keySignature));
+                save();
+            }
+            try {
+                setLastTunedNote(Integer.parseInt(properties.getProperty(LAST_TUNED_NOTE, String.valueOf(NO_NOTE))));
+            } catch (NumberFormatException e) {
+                setLastTunedNote(NO_NOTE);
                 save();
             }
             try {
@@ -155,6 +166,15 @@ public class BlockTunerConfig {
 
     public static void toggleContinuousTuning() {
         setContinuousTuning(!continuousTuning);
+    }
+
+    public static int getLastTunedNote() {
+        return lastTunedNote;
+    }
+
+    public static void setLastTunedNote(int lastTunedNote) {
+        BlockTunerConfig.lastTunedNote = lastTunedNote >= 0 && lastTunedNote <= 24 ? lastTunedNote : NO_NOTE;
+        properties.setProperty(LAST_TUNED_NOTE, String.valueOf(BlockTunerConfig.lastTunedNote));
     }
 
     public static int getKeySignature() {

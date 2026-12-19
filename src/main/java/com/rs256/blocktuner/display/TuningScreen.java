@@ -453,6 +453,8 @@ public class TuningScreen extends Screen {
 
             if (minecraft.player != null && minecraft.getConnection() != null) {
                 sendTuningPacket(pos, note);
+                BlockTunerConfig.setLastTunedNote(note);
+                configChanged = true;
                 //? if <26.3 {
                 /*minecraft.player.swing(InteractionHand.MAIN_HAND);
                 *///?} else {
