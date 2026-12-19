@@ -349,6 +349,12 @@ public class TuningScreen extends Screen {
         return super.keyReleased(event);
     }
 
+    // Esc goes straight to onClose
+    @Override
+    public void onClose() {
+        this.close();
+    }
+
     public void close() {
         if (currentDevice != null && currentDevice.isOpen()) {
             currentDevice.close();
