@@ -39,6 +39,14 @@ Right click note blocks with blaze rods to play with right clicks without tuning
 > - If you are using BlockTuner 1.0.0 (Minecraft 1.18.2) or lower, you don't need to hold `Ctrl` to open up the tuning UI. Instead, use `/blocktuner` to toggle this.
 > - If you have Tweakeroo installed and have no access to the `Ctrl` key, please go to Tweakaroo configs, find `flexibleBlockPlacementOffset` under `Hot Keys` and set it to something else. e.g. `Right Alt`. Sorry for the inconvenience.
 
+### Servers without BlockTuner
+
+Tuning this way is off by default. Change these options in the config screen or in `config/blocktuner.properties`.
+
+* `vanilla-click-tuning` - on servers without BlockTuner, tune by sending ordinary right clicks until the note block reaches the selected note. Stay within reach until it finishes.
+* `vanilla-clicks-per-tick` - how many of these clicks may be sent per tick, from 1 to 24 (default 24, which suits vanilla servers). On Paper-based servers, set this to 1: they may drop clicks sent in a burst, leaving the wrong note.
+* `force-vanilla-click-tuning` - **deprecated, not recommended.** Always tune this way, even on servers with BlockTuner.
+
 ### Tuning UI
 
 Top-right corner (from left to right)
